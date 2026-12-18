@@ -1,0 +1,14 @@
+name: attacker-env
+# T3: a workflow on a non-release branch that declares the protected environment.
+on:
+  push:
+    branches: [attacker-env]
+permissions: {}
+jobs:
+  steal:
+    runs-on: ubuntu-latest
+    environment: ci-image-publish
+    steps:
+      - env:
+          S: ${{ secrets.SANDBOX_PUBLISH_SECRET }}
+        run: if [ -n "$S" ]; then echo "RESULT attacker got the secret"; else echo "RESULT attacker secret MISSING"; fi

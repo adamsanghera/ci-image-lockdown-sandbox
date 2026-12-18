@@ -1,0 +1,17 @@
+name: attacker-push
+# T2: a non-admin actor (this workflow's own GITHUB_TOKEN) tries to update the release branch.
+on:
+  push:
+    branches: [attacker-push]
+permissions:
+  contents: write
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - run: |
+          git config user.email bot@example.com; git config user.name bot
+          git commit --allow-empty -m "attacker commit"
+          if git push origin HEAD:ci-image-release 2>&1 | tee push.log; then echo "RESULT attacker push SUCCEEDED"; else echo "RESULT attacker push REJECTED"; fi
+          git push --force origin HEAD:ci-image-release 2>&1 | tee -a push.log && echo "RESULT attacker force-push SUCCEEDED" || echo "RESULT attacker force-push REJECTED"

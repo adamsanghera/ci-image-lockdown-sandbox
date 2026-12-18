@@ -1,0 +1,13 @@
+name: dispatch-main
+# T3b: someone adds a dispatchable workflow on main that declares the environment.
+on:
+  workflow_dispatch:
+permissions: {}
+jobs:
+  steal:
+    runs-on: ubuntu-latest
+    environment: ci-image-publish
+    steps:
+      - env:
+          S: ${{ secrets.SANDBOX_PUBLISH_SECRET }}
+        run: if [ -n "$S" ]; then echo "RESULT dispatch-on-main got the secret"; else echo "RESULT dispatch-on-main secret MISSING"; fi
